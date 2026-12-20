@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 35px; background: #f4f6f8; color: #222; }
+        .container { max-width: 1050px; margin: auto; background: white; padding: 25px; border-radius: 10px; }
+        h1 { color: #193b63; } a, button { background: #1769aa; color: white; padding: 9px 14px; border: 0; border-radius: 5px; text-decoration: none; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #e8f0f8; } input { width: 100%; padding: 9px; margin: 6px 0 15px; box-sizing: border-box; }
+        .message { padding: 10px; background: #e6f4ea; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body><div class="container">
+    <h1>Course Registration System</h1>
+    {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+</div></body>
+</html>

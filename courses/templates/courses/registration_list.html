@@ -1,0 +1,16 @@
+{% extends "courses/base.html" %}
+{% block content %}
+<a href="{% url 'add_registration' %}">+ Add Registration</a>
+<h2>Registered Students</h2>
+<table>
+    <tr><th>ID</th><th>Student Name</th><th>Email</th><th>Department</th><th>Course</th><th>Date</th><th>Semester</th></tr>
+    {% for item in registrations %}
+    <tr>
+        <td>{{ item.registration_id }}</td><td>{{ item.student_name }}</td><td>{{ item.email }}</td>
+        <td>{{ item.department }}</td><td>{{ item.course_name }}</td>
+        <td>{{ item.registration_date }}</td><td>{{ item.semester }}</td>
+    </tr>
+    {% empty %}<tr><td colspan="7">No registrations found.</td></tr>{% endfor %}
+</table>
+<p>Total registrations: {{ registrations|length }}</p>
+{% endblock %}
